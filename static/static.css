@@ -1,0 +1,50 @@
+/* Ajustes de la versión estática: oculta lo que dependía de WooCommerce/servidor
+   (carrito, cuenta, wishlist, comparar, vista rápida, reseñas, ordenar). */
+
+/* cabecera: cuenta, carrito y wishlist */
+.site-header-account,
+.site-header-cart,
+.site-header-cart-side,
+.cart-side-overlay,
+.site-header-wishlist,
+.header-wishlist,
+.header-cart-mobile,
+.xocora-login-form-ajax,
+.account-dropdown,
+li.menu-item a[href*="my-account"],
+/* plugins woo-smart (wishlist / compare / quick view) */
+.woosw-btn, .woosc-btn, .woosq-btn,
+.woosw-popup, .woosc-area, .woosc-popup, .woosq-popup,
+/* tienda: comprar, ordenar, precios en $0.00 */
+.opal-add-to-cart-button,
+.add_to_cart_button,
+form.cart,
+.woocommerce-ordering,
+.gridlist-toggle,
+.xocora-sorting .woocommerce-ordering,
+.products .price,
+.product .summary .price,
+.product_list_widget .woocommerce-Price-amount,
+.widget_shopping_cart,
+.xocora-sticky-add-to-cart,
+/* producto: reseñas (requerían servidor) */
+li.reviews_tab,
+#tab-reviews,
+.woocommerce-product-rating,
+.star-rating {
+  display: none !important;
+}
+
+/* botón que sustituye a "Add to cart" en la ficha de producto */
+.static-inquire {
+  display: inline-block;
+  margin: 0 0 1.5em;
+}
+
+/* respuesta del formulario de contacto */
+.wpcf7-response-output.static-msg {
+  display: block;
+  margin: 1em 0 0;
+  padding: 0.75em 1em;
+  border: 1px solid currentColor;
+}
