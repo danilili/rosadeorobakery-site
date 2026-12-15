@@ -1,9 +1,22 @@
 /* Versión estática: el formulario de contacto abre el correo del visitante
-   con el mensaje ya redactado (no hay servidor que lo envíe). */
+   con el mensaje ya redactado (no hay servidor que lo envíe, así que no hay
+   nada que un bot pueda llenar de spam).
+   La dirección no aparece escrita en ningún archivo: se arma aquí por partes
+   para que los recolectores de correos no la encuentren. */
 (function () {
-  var TO = 'info@rosadeorobakery.com';
+  var TO = ['info', ['rosadeorobakery', 'com'].join('.')].join(String.fromCharCode(64));
 
   document.addEventListener('DOMContentLoaded', function () {
+    // direcciones visibles en la página: <span class="static-mail" data-u data-d>
+    document.querySelectorAll('.static-mail').forEach(function (el) {
+      var addr = el.getAttribute('data-u') + String.fromCharCode(64) + el.getAttribute('data-d');
+      var a = document.createElement('a');
+      a.href = 'mai' + 'lto:' + addr;
+      a.textContent = addr;
+      a.style.color = 'inherit';
+      el.replaceWith(a);
+    });
+
     var form = document.querySelector('form.wpcf7-form');
     if (!form) return;
 

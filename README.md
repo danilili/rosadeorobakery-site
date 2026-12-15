@@ -11,7 +11,8 @@ original. Se publica tal cual con GitHub Pages (sin build; `.nojekyll` desactiva
 - `static/static.css`: oculta lo que dependía de WooCommerce (carrito, cuenta, wishlist,
   comparar, reseñas, precios en $0.00).
 - `static/static.js`: el formulario de contacto abre el correo del visitante con el mensaje
-  redactado hacia `info@rosadeorobakery.com` (no hay servidor).
+  redactado hacia el correo de contacto (no hay servidor). La dirección se arma por partes en
+  el script para que no la recojan los bots de spam; no la escribas tal cual en el HTML.
 - `tools/mirror.py`: script con el que se hizo la copia (solo sirve mientras el WordPress
   original siga en línea).
 
